@@ -1,0 +1,101 @@
+{
+ "_help": "Site-specific settings for one gate camera. Everything here is a fraction of the frame (x, y from top-left) unless noted. Copy this file as config_site_<name>.json for a new site and set CAMOCR_SITE=<name> (or \"site\" in the engine config).",
+ "camera_host": "192.0.2.10",
+ "strong_unit_patterns": [
+  "\\d{3}C\\d{2}"
+ ],
+ "region_priors": [],
+ "motion_polygon": [
+  [
+   0.5,
+   0.4
+  ],
+  [
+   0.8,
+   0.4
+  ],
+  [
+   0.8,
+   1.0
+  ],
+  [
+   0.0,
+   1.0
+  ],
+  [
+   0.0,
+   0.78
+  ],
+  [
+   0.5,
+   0.68
+  ]
+ ],
+ "plate_polygon": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   0,
+   1
+  ]
+ ],
+ "vlm_box": [
+  0.22,
+  0.05,
+  0.82,
+  0.9
+ ],
+ "trailer_box": [
+  0.5,
+  0.08,
+  0.82,
+  0.88
+ ],
+ "trailer_edge_x": 0.795,
+ "static_text_boxes": [],
+ "static_text": [],
+ "region_formats": [
+  [
+   "[A-Z]{4}\\d{3}",
+   "Ontario"
+  ],
+  [
+   "[A-Z]{2}\\d{5}",
+   "Ontario"
+  ],
+  [
+   "0[A-Z]{2}\\d{3}",
+   "Alberta"
+  ]
+ ],
+ "placeholder_plates": [
+  "ABC123",
+  "ABT123",
+  "ABC1234",
+  "XYZ123",
+  "AB123CD",
+  "1ABC234"
+ ],
+ "dedupe_secs": 20,
+ "plate_min_len": 4,
+ "bogus_ids": [],
+ "fleet_unit_patterns": [
+  "\\d{3}C\\d{2}"
+ ],
+ "fleet_company_words": [
+  "EXAMPLE"
+ ],
+ "fleet_dot_ids": [],
+ "fleet_hold_s": 3.0,
+ "_fleet_note": "fleet_unit_patterns: regex of your own fleet unit numbers; fleet_company_words / fleet_dot_ids: words and DOT numbers that identify your fleet. Adjust to your fleet."
+}

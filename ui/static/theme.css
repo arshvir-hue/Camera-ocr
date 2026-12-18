@@ -1,0 +1,537 @@
+/*
+ * Fonts: load in the document <head> with <link> (see REFERENCE.md "Loading fonts").
+ * Bundlers often drop or reorder CSS @import, so it is not used here.
+ */
+
+:root {
+  color-scheme: light;
+
+  --ops-font-sans: Roboto, "Google Sans Text", Arial, sans-serif;
+  --ops-font-display: "Google Sans Flex", Roboto, Arial, sans-serif;
+  --ops-font-mono: "Google Sans Code", "Roboto Mono", Menlo, monospace;
+
+  --ops-blue: #1a73e8;
+  --ops-blue-hover: #1b66c9;
+  --ops-blue-focus: #1c5fba;
+  --ops-blue-pressed: #1b63c1;
+  --ops-blue-700: #1967d2;
+  --ops-blue-900: #174ea6;
+  --ops-blue-300: #8ab4f8;
+  --ops-blue-100: #d2e3fc;
+  --ops-blue-50: #e8f0fe;
+  --ops-blue-50-hover: #f8fbff;
+
+  --ops-grey-50: #f8f9fa;
+  --ops-grey-100: #f1f3f4;
+  --ops-grey-200: #e8eaed;
+  --ops-grey-300: #dadce0;
+  --ops-grey-400: #bdc1c6;
+  --ops-grey-500: #9aa0a6;
+  --ops-grey-600: #80868b;
+  --ops-grey-700: #5f6368;
+  --ops-grey-800: #3c4043;
+  --ops-grey-900: #202124;
+
+  --ops-green: #1e8e3e;
+  --ops-green-text: #137333;
+  --ops-green-50: #e6f4ea;
+  --ops-yellow: #f9ab00;
+  --ops-yellow-text: #a85a00;
+  --ops-yellow-50: #fef7e0;
+  --ops-red: #d93025;
+  --ops-red-text: #c5221f;
+  --ops-red-50: #fce8e6;
+
+  --ops-series-1: #1a73e8;
+  --ops-series-2: #d93025;
+  --ops-series-3: #f9ab00;
+  --ops-series-4: #1e8e3e;
+  --ops-series-5: #9334e6;
+  --ops-series-6: #12b5cb;
+  --ops-series-7: #e8710a;
+  --ops-series-8: #e52592;
+
+  --ops-rail: #4a154b;
+  --ops-rail-hover: #5e2260;
+  --ops-rail-active: rgba(255, 255, 255, 0.25);
+  --ops-canvas: var(--ops-grey-100);
+  --ops-surface: #fff;
+  --ops-text: var(--ops-grey-900);
+  --ops-text-secondary: var(--ops-grey-700);
+  --ops-border: var(--ops-grey-300);
+
+  --ops-radius-control: 4px;
+  --ops-radius-surface: 8px;
+  --ops-shadow-1: 0 1px 2px rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  --ops-shadow-2: 0 1px 2px rgba(60, 64, 67, 0.3), 0 2px 6px 2px rgba(60, 64, 67, 0.15);
+  --ops-shadow-3: 0 1px 3px rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15);
+  --ops-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Map overlays (entity fill still comes from statusColors.hex) */
+  --ops-map-route-planned: #1a73e8;
+  --ops-map-route-actual: #12b5cb;
+  --ops-map-geofence-fill: rgba(26, 115, 232, 0.12);
+  --ops-map-geofence-stroke: #1967d2;
+  --ops-map-hold-fill: rgba(239, 68, 68, 0.1);
+  --ops-map-hold-stroke: #c5221f;
+  --ops-map-panel-width: 360px;
+  --ops-map-marker: 28px;
+
+  /* Performance / KPI */
+  --ops-metric-value: 28px;
+  --ops-metric-label: 12px;
+  --ops-section-gap: 16px;
+  --ops-page-pad: 24px;
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  margin: 0;
+  background: var(--ops-canvas);
+  color: var(--ops-text);
+  font-family: var(--ops-font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--ops-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  scrollbar-color: var(--ops-grey-400) transparent;
+  scrollbar-width: thin;
+}
+
+.ops-display {
+  font-family: var(--ops-font-display);
+}
+
+.ops-mono,
+.ops-numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.ops-mono {
+  font-family: var(--ops-font-mono);
+}
+
+.ops-focus:focus-visible {
+  outline: 2px solid var(--ops-blue);
+  outline-offset: 2px;
+}
+
+.ops-state {
+  position: relative;
+}
+
+.ops-state::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms var(--ops-ease);
+}
+
+.ops-state:hover::after {
+  opacity: 0.04;
+}
+
+.ops-state:focus-visible::after,
+.ops-state:active::after {
+  opacity: 0.12;
+}
+
+.ops-icon {
+  display: inline-block;
+  font-family: "Material Symbols Outlined";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: "liga";
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.ops-icon--filled {
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 20;
+}
+
+.ops-card {
+  overflow: hidden;
+  border: 1px solid var(--ops-border);
+  border-radius: var(--ops-radius-surface);
+  background: var(--ops-surface);
+}
+
+.ops-card__header,
+.ops-card__footer {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+}
+
+.ops-card__header {
+  border-bottom: 1px solid var(--ops-border);
+}
+
+.ops-card__footer {
+  border-top: 1px solid var(--ops-border);
+}
+
+.ops-card__body {
+  padding: 16px;
+}
+
+.ops-button {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 24px;
+  border: 1px solid var(--ops-border);
+  border-radius: var(--ops-radius-control);
+  background: #fff;
+  color: var(--ops-blue);
+  font: 500 14px/20px var(--ops-font-display);
+  letter-spacing: 0.25px;
+  cursor: pointer;
+}
+
+.ops-button--primary {
+  border-color: transparent;
+  background: var(--ops-blue);
+  color: #fff;
+}
+
+.ops-button--primary:hover {
+  background: var(--ops-blue-hover);
+  box-shadow: var(--ops-shadow-1);
+}
+
+.ops-button:hover {
+  border-color: var(--ops-blue-100);
+  background: var(--ops-blue-50-hover);
+}
+
+.ops-button:focus-visible {
+  outline: 2px solid var(--ops-blue);
+  outline-offset: 2px;
+}
+
+.ops-button--primary:focus-visible {
+  background: var(--ops-blue-focus);
+}
+
+.ops-button--primary:active {
+  background: var(--ops-blue-pressed);
+}
+
+.ops-button--neutral {
+  color: var(--ops-grey-800);
+}
+
+.ops-button--neutral:hover {
+  border-color: var(--ops-border);
+  background: var(--ops-grey-50);
+}
+
+.ops-button--text {
+  border-color: transparent;
+  background: transparent;
+  padding-inline: 12px;
+}
+
+.ops-button--text:hover {
+  border-color: transparent;
+  background: rgba(26, 115, 232, 0.04);
+}
+
+.ops-button--tonal {
+  border-color: transparent;
+  background: var(--ops-blue-50);
+  color: var(--ops-blue-700);
+}
+
+.ops-button--tonal:hover {
+  border-color: transparent;
+  background: var(--ops-blue-100);
+}
+
+.ops-button--danger {
+  border-color: transparent;
+  background: var(--ops-red);
+  color: #fff;
+}
+
+.ops-button--danger:hover {
+  background: var(--ops-red-text);
+}
+
+.ops-button:disabled,
+.ops-button[aria-disabled="true"] {
+  border-color: transparent;
+  background: rgba(60, 64, 67, 0.12);
+  color: rgba(60, 64, 67, 0.38);
+  box-shadow: none;
+  cursor: default;
+}
+
+.ops-button--compact {
+  min-height: 32px;
+  padding-inline: 16px;
+  font-size: 13px;
+}
+
+.ops-icon-button {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ops-grey-700);
+  cursor: pointer;
+}
+
+.ops-control {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--ops-border);
+  border-radius: var(--ops-radius-control);
+  background: #fff;
+  color: var(--ops-text);
+  font: 400 14px/20px var(--ops-font-sans);
+}
+
+.ops-control:focus {
+  border-color: var(--ops-blue);
+  outline: 1px solid var(--ops-blue);
+}
+
+.ops-chip {
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--ops-border);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.ops-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 13px;
+}
+
+.ops-table th {
+  height: 40px;
+  padding: 0 12px;
+  background: var(--ops-grey-50);
+  color: var(--ops-grey-700);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.ops-table td {
+  height: 46px;
+  padding: 0 12px;
+  border-top: 1px solid var(--ops-grey-200);
+}
+
+.ops-table tbody tr:hover {
+  background: var(--ops-grey-50);
+}
+
+/* Section surfaces */
+.ops-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ops-section__title {
+  margin: 0;
+  font: 500 16px/24px var(--ops-font-display);
+  color: var(--ops-grey-900);
+}
+
+.ops-section__helper {
+  margin: 0;
+  font: 400 13px/20px var(--ops-font-sans);
+  color: var(--ops-grey-700);
+}
+
+.ops-metric-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  border: 1px solid var(--ops-border);
+  border-radius: var(--ops-radius-surface);
+  background: #fff;
+  overflow: hidden;
+}
+
+.ops-metric-strip__cell {
+  padding: 12px 16px;
+  border-right: 1px solid var(--ops-grey-200);
+}
+
+.ops-metric-strip__cell:last-child {
+  border-right: none;
+}
+
+.ops-metric-strip__label {
+  font: 500 12px/16px var(--ops-font-sans);
+  color: var(--ops-grey-700);
+}
+
+.ops-metric-strip__value {
+  margin-top: 4px;
+  font: 400 var(--ops-metric-value)/36px var(--ops-font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--ops-grey-900);
+}
+
+/* Map chrome */
+.ops-map-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--ops-map-panel-width);
+  gap: 12px;
+  min-height: 480px;
+}
+
+.ops-map-canvas {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ops-border);
+  border-radius: var(--ops-radius-surface);
+  background: var(--ops-grey-100);
+  min-height: 480px;
+}
+
+.ops-map-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--ops-border);
+  border-radius: var(--ops-radius-surface);
+  background: #fff;
+}
+
+@media (max-width: 1100px) {
+  .ops-map-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* States */
+.ops-skeleton {
+  border-radius: var(--ops-radius-control);
+  background: var(--ops-grey-200);
+  animation: ops-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes ops-pulse {
+  50% { opacity: 0.55; }
+}
+
+.ops-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.ops-empty .ops-icon {
+  font-size: 48px;
+  color: var(--ops-grey-500);
+}
+
+.ops-empty__title {
+  margin: 0;
+  font: 400 16px/24px var(--ops-font-display);
+  color: var(--ops-grey-900);
+}
+
+.ops-empty__body {
+  max-width: 384px;
+  margin: 0;
+  color: var(--ops-grey-700);
+}
+
+.ops-control[aria-invalid="true"] {
+  border-color: var(--ops-red);
+}
+
+.ops-control:disabled {
+  background: var(--ops-grey-50);
+  color: rgba(60, 64, 67, 0.38);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 767px) {
+  .ops-metric-strip__cell {
+    border-right: none;
+    border-bottom: 1px solid var(--ops-grey-200);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,9 @@
+{
+ "_help": "Fill in to name the carrier when it is not readable. by_unit_prefix: longest matching prefix of the unit number wins; by_dot: DOT/NSC/CVOR digits; by_plate: exact plate; names: official spellings that reads are snapped to; by_unit_regex: full-match regex on the unit number.",
+ "by_unit_prefix": {},
+ "by_dot": {},
+ "by_plate": {},
+ "names": [],
+ "by_unit_regex": {},
+ "by_unit_exceptions": {}
+}

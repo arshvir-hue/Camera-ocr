@@ -1,0 +1,283 @@
+{
+ "_help": "Approximate plate formats per Canadian province / US state (current and recent standard issue; specialty, vanity, commercial and older series vary). Used only as a region PRIOR: a region is assigned from format alone when exactly one region in the site's region_priors (or, without priors, in this whole table) matches. Edit freely; regexes are full-match on the plate with spaces/dashes removed.",
+ "formats": {
+  "Ontario": [
+   "[A-Z]{4}\\d{3}",
+   "[A-Z]{3}\\d{3}",
+   "[A-Z]{2}\\d{5}",
+   "\\d{3}[A-Z]{4}"
+  ],
+  "Quebec": [
+   "[A-Z]\\d{2}[A-Z]{3}",
+   "\\d{3}[A-Z]{3}",
+   "[A-Z]{3}\\d{3}",
+   "[A-Z]{3}\\d{4}",
+   "F[A-Z]{2}\\d{4}",
+   "L\\d{6}"
+  ],
+  "British Columbia": [
+   "[A-Z]{2}\\d{3}[A-Z]",
+   "[A-Z]{2}\\d[A-Z]\\d{2}",
+   "\\d{3}[A-Z]{3}",
+   "[A-Z]{3}\\d{3}",
+   "\\d{2}[A-Z]\\d{3}"
+  ],
+  "Alberta": [
+   "[A-Z]{3}\\d{4}",
+   "[A-Z]{3}\\d{3}",
+   "0[A-Z]{2}\\d{3}",
+   "[A-Z]\\d{5}",
+   "[A-Z]{2}\\d{5}"
+  ],
+  "Saskatchewan": [
+   "\\d{3}[A-Z]{3}",
+   "\\d{3}[A-Z]\\d{3}",
+   "[A-Z]\\d{2}\\d{3}"
+  ],
+  "Manitoba": [
+   "[A-Z]{3}\\d{3}",
+   "[A-Z]{2}\\d{4}"
+  ],
+  "New Brunswick": [
+   "[A-Z]{3}\\d{3}"
+  ],
+  "Nova Scotia": [
+   "[A-Z]{3}\\d{3}",
+   "[A-Z]{2}\\d{4}"
+  ],
+  "Prince Edward Island": [
+   "\\d{5}",
+   "[A-Z]{2}\\d{3}",
+   "[A-Z]{3}\\d{3}"
+  ],
+  "Newfoundland and Labrador": [
+   "[A-Z]{3}\\d{3}"
+  ],
+  "Yukon": [
+   "[A-Z]{3}\\d{2}",
+   "\\d{5}"
+  ],
+  "Northwest Territories": [
+   "\\d{6}"
+  ],
+  "Nunavut": [
+   "\\d{6}"
+  ],
+  "Alabama": [
+   "\\d[A-Z]{2}\\d{4}",
+   "\\d{2}[A-Z]{2}\\d{3}",
+   "[A-Z]{3}\\d{4}"
+  ],
+  "Alaska": [
+   "[A-Z]{3}\\d{3}"
+  ],
+  "Arizona": [
+   "[A-Z]{3}\\d{4}",
+   "[A-Z]{3}\\d[A-Z]{2}"
+  ],
+  "Arkansas": [
+   "\\d{3}[A-Z]{3}",
+   "[A-Z]{3}\\d{2}[A-Z]"
+  ],
+  "California": [
+   "\\d[A-Z]{3}\\d{3}",
+   "\\d[A-Z]\\d{5}",
+   "\\d{5}[A-Z]\\d"
+  ],
+  "Colorado": [
+   "[A-Z]{3}[A-Z]\\d{2}",
+   "[A-Z]{3}\\d{3}",
+   "\\d{3}[A-Z]{3}",
+   "[A-Z]{2}[A-Z]\\d{3}"
+  ],
+  "Connecticut": [
+   "[A-Z]{2}\\d{5}",
+   "\\d[A-Z]{5}",
+   "[A-Z]{2}\\d[A-Z]{3}"
+  ],
+  "Delaware": [
+   "\\d{6}",
+   "\\d{5}",
+   "[A-Z]{2}\\d{5}"
+  ],
+  "District of Columbia": [
+   "[A-Z]{2}\\d{4}"
+  ],
+  "Florida": [
+   "[A-Z]{3}[A-Z]\\d{2}",
+   "[A-Z]{3}\\d[A-Z]{2}",
+   "\\d{3}[A-Z]{3}",
+   "[A-Z]{4}\\d{2}"
+  ],
+  "Georgia": [
+   "[A-Z]{3}\\d{4}",
+   "[A-Z]{2}\\d{5}"
+  ],
+  "Hawaii": [
+   "[A-Z]{3}\\d{3}"
+  ],
+  "Idaho": [
+   "\\d[A-Z]\\d{5}",
+   "\\d[A-Z]{2}\\d{4}",
+   "[A-Z]\\d{6}"
+  ],
+  "Illinois": [
+   "[A-Z]{2}\\d{5}",
+   "[A-Z]\\d{6}",
+   "[A-Z]{3}\\d{4}",
+   "\\d{6,7}[A-Z]{0,2}"
+  ],
+  "Indiana": [
+   "\\d{3}[A-Z]{1,3}",
+   "[A-Z]{3}\\d{3}",
+   "\\d{4}[A-Z]{2}"
+  ],
+  "Iowa": [
+   "[A-Z]{3}\\d{3}",
+   "\\d{3}[A-Z]{3}"
+  ],
+  "Kansas": [
+   "\\d{3}[A-Z]{3}"
+  ],
+  "Kentucky": [
+   "[A-Z]{3}\\d{3}",
+   "\\d{3}[A-Z]{3}"
+  ],
+  "Louisiana": [
+   "\\d{3}[A-Z]{3}",
+   "[A-Z]{3}\\d{3}"
+  ],
+  "Maine": [
+   "\\d{4}[A-Z]{2}",
+   "\\d{3}[A-Z]{3}"
+  ],
+  "Maryland": [
+   "\\d[A-Z]{2}\\d{4}",
+   "\\d[A-Z]{3}\\d{2}"
+  ],
+  "Massachusetts": [
+   "\\d[A-Z]{3}\\d{2}",
+   "\\d[A-Z]{2}\\d{3}",
+   "\\d{3}[A-Z]{2}\\d"
+  ],
+  "Michigan": [
+   "[A-Z]{3}\\d{4}",
+   "\\d[A-Z]{2}\\d{3}",
+   "[A-Z]{3}\\d{3}"
+  ],
+  "Minnesota": [
+   "\\d{3}[A-Z]{3}",
+   "[A-Z]{3}\\d{3}"
+  ],
+  "Mississippi": [
+   "[A-Z]{3}\\d{4}",
+   "[A-Z]{2}\\d[A-Z]\\d{3}"
+  ],
+  "Missouri": [
+   "[A-Z]{2}\\d[A-Z]\\d[A-Z]",
+   "[A-Z]{2}\\d{4}"
+  ],
+  "Montana": [
+   "\\d{1,2}[A-Z]\\d{4}[A-Z]",
+   "\\d{6}[A-Z]"
+  ],
+  "Nebraska": [
+   "[A-Z]{3}\\d{3}",
+   "\\d{1,2}[A-Z]\\d{3,4}"
+  ],
+  "Nevada": [
+   "\\d{3}[A-Z]\\d{2}",
+   "\\d{2}[A-Z]\\d{3}"
+  ],
+  "New Hampshire": [
+   "\\d{7}",
+   "\\d{3}\\d{4}"
+  ],
+  "New Jersey": [
+   "[A-Z]\\d{2}[A-Z]{3}",
+   "[A-Z]{3}\\d{2}[A-Z]"
+  ],
+  "New Mexico": [
+   "[A-Z]{3}\\d{3}",
+   "\\d{3}[A-Z]{3}"
+  ],
+  "New York": [
+   "[A-Z]{3}\\d{4}",
+   "[A-Z]{2}\\d{5}"
+  ],
+  "North Carolina": [
+   "[A-Z]{3}\\d{4}"
+  ],
+  "North Dakota": [
+   "\\d{3}[A-Z]{3}",
+   "[A-Z]{3}\\d{3}"
+  ],
+  "Ohio": [
+   "[A-Z]{3}\\d{4}",
+   "[A-Z]{2}\\d{5}"
+  ],
+  "Oklahoma": [
+   "[A-Z]{3}\\d{3}",
+   "\\d{3}[A-Z]{3}"
+  ],
+  "Oregon": [
+   "\\d{3}[A-Z]{3}",
+   "[A-Z]{3}\\d{3}"
+  ],
+  "Pennsylvania": [
+   "[A-Z]{3}\\d{4}",
+   "[A-Z]{2}\\d{5}"
+  ],
+  "Rhode Island": [
+   "\\d{6}",
+   "[A-Z]{2}\\d{3}",
+   "\\d{3}\\d{3}"
+  ],
+  "South Carolina": [
+   "[A-Z]{3}\\d{3}",
+   "\\d{3}[A-Z]{3}"
+  ],
+  "South Dakota": [
+   "\\d[A-Z]{2}\\d{3}",
+   "\\d{2}[A-Z]\\d{3}"
+  ],
+  "Tennessee": [
+   "[A-Z]\\d{2}\\d{2}[A-Z]",
+   "\\d[A-Z]{1,2}\\d{4}",
+   "[A-Z]{3}\\d{3}"
+  ],
+  "Texas": [
+   "[A-Z]{3}\\d{4}",
+   "[A-Z]{2}\\d[A-Z]\\d{3}",
+   "\\d[A-Z]{2}\\d{4}"
+  ],
+  "Utah": [
+   "[A-Z]\\d{2}\\d[A-Z]{2}",
+   "\\d{3}[A-Z]{3}",
+   "[A-Z]\\d{3}[A-Z]{2}"
+  ],
+  "Vermont": [
+   "[A-Z]{3}\\d{3}"
+  ],
+  "Virginia": [
+   "[A-Z]{3}\\d{4}",
+   "[A-Z]{3}\\d{3}"
+  ],
+  "Washington": [
+   "[A-Z]{3}\\d{4}",
+   "[A-Z]\\d{5}[A-Z]"
+  ],
+  "West Virginia": [
+   "\\d[A-Z]{2}\\d{3}",
+   "[A-Z]\\d[A-Z]\\d{3}"
+  ],
+  "Wisconsin": [
+   "[A-Z]{3}\\d{4}",
+   "\\d{3}[A-Z]{3}"
+  ],
+  "Wyoming": [
+   "\\d{1,2}\\d{4,5}",
+   "\\d{1,2}[A-Z]\\d{3,4}"
+  ]
+ }
+}

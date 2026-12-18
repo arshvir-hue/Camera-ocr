@@ -1,0 +1,285 @@
+{
+ "_help": "Example multicam config. One worker per camera (multicam/worker.py <ip>), fusion multicam/fuse.py, live page multicam/live.py. gpu=true: models on CUDA + NVDEC decode; false: CPU. Copy to multicam/cams.json and edit. Camera logins are NOT stored here: set CAM_USER / CAM_PASS or store them in the OS credential store (keyring service cam-<ip>-user / cam-<ip>-pass, username camocr). The rtsp_url field is documentation only; the worker builds the URL from the camera vendor and login.",
+ "cams": [
+  {
+   "ip": "192.0.2.10",
+   "lane": "entry",
+   "role": "lpv",
+   "worker": true,
+   "gpu": true,
+   "hi": "1920x1080",
+   "hf": 10,
+   "lf": 10,
+   "label": "Entry Lane 1 front LPR",
+   "site": "example",
+   "motion_polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "trailer_box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "static_text_boxes": [],
+   "active": true,
+   "rtsp_url": "rtsp://USER:PASS@192.0.2.10:554/axis-media/media.amp"
+  },
+  {
+   "ip": "192.0.2.11",
+   "lane": "entry",
+   "role": "front",
+   "worker": true,
+   "gpu": true,
+   "hi": "1920x1080",
+   "hf": 8,
+   "lf": 10,
+   "label": "Entry Lane 1 unit number",
+   "site": "example",
+   "motion_polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "trailer_box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "static_text_boxes": [],
+   "active": true,
+   "rtsp_url": "rtsp://USER:PASS@192.0.2.11:554/axis-media/media.amp"
+  },
+  {
+   "ip": "192.0.2.12",
+   "lane": "entry",
+   "role": "rear",
+   "worker": true,
+   "gpu": false,
+   "hi": "2688x1512",
+   "hf": 3,
+   "lf": 3,
+   "label": "Entry Lane 1 back LPR",
+   "site": "example",
+   "motion_polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "trailer_box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "static_text_boxes": [],
+   "active": true,
+   "rtsp_url": "rtsp://USER:PASS@192.0.2.12:554/axis-media/media.amp"
+  },
+  {
+   "ip": "192.0.2.20",
+   "lane": "exit",
+   "role": "front",
+   "worker": true,
+   "gpu": true,
+   "hi": "2560x1440",
+   "hf": 8,
+   "lf": 10,
+   "label": "Exit Lane 1 front LPR",
+   "site": "example",
+   "motion_polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "trailer_box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "static_text_boxes": [],
+   "active": true,
+   "rtsp_url": "rtsp://USER:PASS@192.0.2.20:554/axis-media/media.amp"
+  },
+  {
+   "ip": "192.0.2.21",
+   "lane": "exit",
+   "role": "side",
+   "worker": true,
+   "gpu": false,
+   "hi": "1920x1080",
+   "hf": 3,
+   "lf": 3,
+   "label": "Exit Lane 1 unit number",
+   "site": "example",
+   "motion_polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "trailer_box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "static_text_boxes": [],
+   "active": true,
+   "rtsp_url": "rtsp://USER:PASS@192.0.2.21:554/axis-media/media.amp"
+  },
+  {
+   "ip": "192.0.2.22",
+   "lane": "exit",
+   "role": "rear",
+   "worker": true,
+   "gpu": false,
+   "hi": "2688x1512",
+   "hf": 3,
+   "lf": 3,
+   "label": "Exit Lane 1 rear LPR",
+   "site": "example",
+   "motion_polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "trailer_box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "static_text_boxes": [],
+   "active": true,
+   "rtsp_url": "rtsp://USER:PASS@192.0.2.22:554/axis-media/media.amp"
+  }
+ ],
+ "role_weights": {
+  "front": {
+   "plate": 1,
+   "unit_number": 1,
+   "dot_number": 1,
+   "company": 1,
+   "vehicle_type": 1,
+   "trailer_number": 0.8
+  },
+  "lpv": {
+   "plate": 1.2,
+   "unit_number": 0.7,
+   "dot_number": 0.7,
+   "company": 0.7,
+   "vehicle_type": 0.7,
+   "trailer_number": 0.5
+  },
+  "side": {
+   "unit_number": 0.8,
+   "dot_number": 0.9,
+   "company": 0.9,
+   "trailer_number": 1,
+   "vehicle_type": 0.4
+  },
+  "rear": {
+   "trailer_plate": 1,
+   "trailer_number": 1,
+   "company": 0.6
+  },
+  "overview": {
+   "vehicle_type": 0.3,
+   "trailer_number": 0.4,
+   "company": 0.4,
+   "trailer_plate": 0.3
+  },
+  "face": {
+   "vehicle_type": 0.1
+  }
+ },
+ "pass_window_s": {
+  "entry": 30,
+  "exit": 30
+ },
+ "close_after_s": 45,
+ "_roles": "role: lpv = front plate camera, front = truck front / unit-number camera, side = trailer side / unit camera, rear = trailer back (trailer plate + trailer number), overview = wide rear view.",
+ "_active": "active=false keeps a camera in the file (e.g. for regression replays) but fuse, mcwatch and the dashboards skip it."
+}
