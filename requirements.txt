@@ -1,0 +1,21 @@
+# Python 3.12 (tested on 3.12.10, Windows). Versions are the ones installed on the reference GPU server.
+# Install CUDA torch FIRST (see README), then: pip install -r requirements.txt
+numpy==2.5.5
+opencv-python==5.1.0.95
+onnxruntime-gpu==1.22.0        # use onnxruntime instead on a CPU-only machine
+ultralytics==8.4.242
+lap==0.5.14                   # tracker dependency of ultralytics
+fast-plate-ocr==1.1.0
+open-image-models==0.6.0
+rapidocr-onnxruntime==1.4.4
+onnx==1.24.0
+keyring==25.7.0
+requests==2.34.2
+psutil==7.2.2
+pyyaml==6.0.5
+pillow==13.0.0
+tzdata==2026.6                # zoneinfo data on Windows
+# torch==2.6.0+cu124 and torchvision==0.21.0+cu124 are installed from the PyTorch CUDA index (README)
+# Optional:
+#   easyocr / paddleocr   - alternative text OCR backends (config "text_ocr": "rapid" is the default and needs neither)
+#   flask                 - only for the legacy single-camera dashboard/app.py

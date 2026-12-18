@@ -1,0 +1,42 @@
+{
+ "plate_detector": "yolo-v9-s-608-license-plate-end2end",
+ "plate_det_conf": 0.3,
+ "plate_ocr_models": [
+  "cct-s-v2-global-model",
+  "cct-xs-v2-global-model"
+ ],
+ "vlm_enabled": false,
+ "vlm_model": "qwen3-vl:8b",
+ "vlm_fallback_model": "qwen2.5vl:7b",
+ "vlm_frames": 3,
+ "vlm_max_side": 2048,
+ "vlm_timeout_s": 180,
+ "ollama_url": "http://127.0.0.1:11434",
+ "frames_keep": 6,
+ "min_field_conf": 0.35,
+ "onnx_providers": [
+  "CUDAExecutionProvider",
+  "CPUExecutionProvider"
+ ],
+ "trailer_frames": 2,
+ "debug_save_frames": true,
+ "vlm_detail_model": "qwen2.5vl:7b",
+ "presence_min": 0.04,
+ "max_pass_frames": 240,
+ "vehicle_model": "models/yolo11s.pt",
+ "vehicle_conf": 0.3,
+ "vehicle_imgsz": 1280,
+ "vehicle_active_min": 0.3,
+ "vlm_small_model": "qwen2.5vl:3b",
+ "ocr_frames": 6,
+ "text_ocr": "rapid",
+ "fmcsa_lookup": true,
+ "site": "gate1",
+ "_help": "Engine tuning validated on the Mac (config_v15). Site values live in config_site_<name>.json; the service sets CAMOCR_SITE.",
+ "rapid_cuda": true,
+ "stacked_trailer": true,
+ "stacked_ocr": "rapid",
+ "vehicle_device": "cuda",
+ "_note": "Camera-specific keys (motion_polygon, trailer_box, trailer_edge_x, static plates) are merged in from config_camera.json, copied from the Mac test box. Re-check them if the server reads a different camera.",
+ "plate_full_frame": true
+}

@@ -1,0 +1,26 @@
+/* Gate Recognition status tokens (from STATUS.md semantic fallback + status-colors.ts). Only file besides theme.css with raw colors. */
+:root {
+  --gr-status-done: #10B981;   /* high confidence, online */
+  --gr-status-done-text: #047857;
+  --gr-status-pending: #EAB308;  /* medium confidence */
+  --gr-status-pending-text: #854D0E;
+  --gr-status-error: #EF4444;  /* low confidence, offline */
+  --gr-status-error-text: #B91C1C;
+  --gr-status-action: #3B82F6;  /* inbound */
+  --gr-status-action-text: #1D4ED8;
+  --gr-status-transit: #0EA5E9; /* outbound */
+  --gr-status-transit-text: #0369A1;
+  --gr-status-loaded: #8B5CF6;  /* truck + trailer */
+  --gr-status-loaded-text: #6D28D9;
+  --gr-status-dispatched: #14B8A6; /* car / van / pickup */
+  --gr-status-dispatched-text: #0F766E;
+  --gr-status-neutral: #94A3B8;
+  --gr-status-neutral-text: #475569;
+  --gr-status-dropped: #C2410C;  /* bobtail */
+  --gr-status-dropped-text: #9A3412;
+  --gr-scrim: rgba(32, 33, 36, 0.6);
+  --gr-media-bg: #202124;
+  --gr-box-read: #f9ab00;
+  --gr-box-plate: #12b5cb;
+  --gr-box-vehicle: #1e8e3e;
+}
